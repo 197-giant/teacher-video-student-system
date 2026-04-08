@@ -1,0 +1,74 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 16.0px 'Helvetica Neue'; color: #181a1f; -webkit-text-stroke: #181a1f; background-color: #ffffff}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 16.0px 'Helvetica Neue'; color: #181a1f; -webkit-text-stroke: #181a1f; background-color: #ffffff; min-height: 18.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="zh-CN"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;title&gt;教师端 - 答题统计&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>*{margin:0;padding:0;box-sizing:border-box;font-family:微软雅黑}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>body{padding:20px;background:#f5f5f5}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.box{max-width:800px;margin:0 auto;background:#fff;padding:25px;border-radius:12px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.stats{margin:20px 0;padding:20px;background:#f7f8fa;border-radius:10px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.item{margin:10px 0;font-size:16px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.btn{background:#f56c6c;color:#fff;border:none;padding:10px 20px;border-radius:6px;cursor:pointer}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.correct{color:#00b42a;font-weight:bold}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="box"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;h1&gt;👨‍🏫 教师统计端&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="stats"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="item"&gt;总答题人数：&lt;span id="total"&gt;0&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="item"&gt;选择A人数：&lt;span id="countA"&gt;0&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="item"&gt;选择B人数：&lt;span id="countB"&gt;0&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="item"&gt;选择C人数：&lt;span id="countC"&gt;0&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="item"&gt;本题正确率（正确答案A）：&lt;span id="rate" class="correct"&gt;0%&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button class="btn" onclick="clearData()"&gt;清空所有答题数据&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;script&gt;</span></p>
+<p class="p1"><span class="s1">// 正确答案（自行修改）</span></p>
+<p class="p1"><span class="s1">const RIGHT_ANSWER = "A"</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// 加载统计数据</span></p>
+<p class="p1"><span class="s1">function loadStats() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let data = JSON.parse(localStorage.getItem("answerData")) || {total:0,A:0,B:0,C:0}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("total").textContent = data.total</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("countA").textContent = data.A</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("countB").textContent = data.B</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("countC").textContent = data.C</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// 计算正确率</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let rate = data.total &gt; 0 ? Math.round((data[RIGHT_ANSWER] / data.total) * 100) : 0</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("rate").textContent = rate + "%"</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">loadStats()</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// 清空数据</span></p>
+<p class="p1"><span class="s1">function clearData() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if (confirm("确定清空所有统计数据？")) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>localStorage.setItem("answerData", JSON.stringify({total:0,A:0,B:0,C:0}))</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>loadStats()</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
